@@ -30,7 +30,7 @@ Before getting started, ensure you have the following installed:
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/your-username/FlyRank.git
+   git clone https://github.com/Priyanshu6926/FlyRank.git
    cd FlyRank
    ```
 
