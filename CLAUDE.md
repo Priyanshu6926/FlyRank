@@ -39,3 +39,9 @@ All commits in this repository MUST strictly follow the [Conventional Commits](h
 2. **Component Separation**: Keep components modular, decoupled, and focused on single responsibilities.
 3. **Clean Code**: Write self-documenting code with meaningful naming conventions.
 4. **AI Pair Programming**: Use AI assistants for code reviews, refactoring suggestions, and unit test generation.
+
+## 🔒 Project-Specific Engineering Rules (Reviewable)
+1. **Forms & Schema Validation**: All forms MUST use `react-hook-form` with `zod` (`zodResolver`) and derive types with `z.infer` in `src/lib/`. Never use per-field `useState` error maps or hand-rolled validation state in UI components.
+2. **Form Accessibility & Focus**: Every form control MUST have an explicit `<label htmlFor>`, `aria-invalid`, and `aria-describedby` linking helper and error IDs. Invalid submit MUST focus the first invalid field and show a single `role="alert"` summary; never attach `role="alert"` to multiple inline field errors, and announce save confirmations with `role="status"` + `aria-live="polite"`.
+3. **Domain Normalization & SSR-Safe Storage**: Domain normalizers MUST strip protocols and `[/?#].*$` without stripping `www.` subdomains, and public-domain validators MUST reject `localhost` and IPv4 addresses. `localStorage` reads/writes MUST guard `typeof window !== "undefined"` and hydrate safely in `useEffect` or `useSyncExternalStore` without SSR mismatches.
+4. **Verification Gate & Branch Discipline**: Before finishing any feature, run `npm test`, `npm run lint`, and `npm run build` and confirm all three pass. Stay on the assigned git branch unless explicitly instructed to create a new one.
